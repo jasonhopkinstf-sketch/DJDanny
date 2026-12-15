@@ -12,20 +12,58 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - name: Read the app version
+        id: version
+        shell: pwsh
+        run: |
+          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          "version=$v" >> $env:GITHUB_OUTPUT
       - run: npm ci
       - run: npm test
       - run: npm run package:win
       - name: Zip the app
         shell: pwsh
-        run: Compress-Archive -Path "out/DJ Danny-win32-x64/*" -DestinationPath "DJ-Danny-windows.zip"
+        run: Compress-Archive -Path "out/DJ Danny-win32-x64/*" -DestinationPath "DJ-Danny-${{ steps.version.outputs.version }}-windows-x64.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: DJ-Danny-windows
-          path: DJ-Danny-windows.zip
+          path: DJ-Danny-*-windows-x64.zip
           retention-days: 30
+
+  # Publishes the build as a GitHub release, only for pushes to main.
+  # The tag is v<version from package.json>. Raise the version for a new release;
+  # pushing again with the same version replaces that release's zip.
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: DJ-Danny-windows
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+          SHA: ${{ github.sha }}
+        run: |
+          TAG="v$VERSION"
+          ZIP="DJ-Danny-$VERSION-windows-x64.zip"
+          NOTES="DJ Danny $VERSION for Windows (64-bit). Download $ZIP, unzip it and run DJ Danny.exe. Built from $SHA."
+          if gh release view "$TAG" --repo "$REPO" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --repo "$REPO" --clobber
+            gh release edit "$TAG" --repo "$REPO" --notes "$NOTES"
+          else
+            gh release create "$TAG" "$ZIP" --repo "$REPO" --target "$SHA" --title "DJ Danny $VERSION" --notes "$NOTES"
+          fi
