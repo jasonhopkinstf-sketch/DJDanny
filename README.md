@@ -17,7 +17,7 @@ Not in this version: sampler pads, Beat FX, key lock (pitch changes with tempo),
 
 ## Running it on Windows
 
-1. Open the latest **Windows build** run under the repo's Actions tab and download the `DJ-Danny-windows` file. Unzip it anywhere, for example into Documents.
+1. Open the repo's **Releases** page and download the newest `DJ-Danny-<version>-windows-x64.zip`. Unzip it anywhere, for example into Documents.
 2. Close Rekordbox, so it isn't holding the controller.
 3. Plug the FLX4 straight into the PC (not through a hub).
 4. Double-click `DJ Danny.exe`. Windows may say it protected the PC because the app isn't signed: click **More info**, then **Run anyway**.
@@ -63,6 +63,8 @@ npm start
 npm test
 npm run package:win
 ```
+
+Every push to `main` builds the app on Windows and publishes it as a GitHub release tagged `v<version>` from `package.json`. Raise the version in `package.json` to make a new release; pushing again without changing it replaces the zip on the existing release.
 
 `npm run smoke` loads two test tracks and drives the app with simulated FLX4 messages (needs a display; on Linux use `xvfb-run`).
 
