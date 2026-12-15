@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; img-src 'self' data:; media-src 'self' blob:">
+  <title>Daniel DJ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">DANIEL <span>DJ</span></div>
+    <div id="controller-status" class="pill">Controller: looking…</div>
+    <div id="audio-status" class="pill">Audio: starting…</div>
+    <div id="notice" class="notice"></div>
+    <button id="btn-settings" class="ghost">Settings</button>
+  </header>
+
+  <section class="waves">
+    <div class="wave-row"><span class="wave-label d1">1</span><canvas id="wave-1"></canvas></div>
+    <div class="wave-row"><span class="wave-label d2">2</span><canvas id="wave-2"></canvas></div>
+  </section>
+
+  <section class="console">
+    <div class="deck" id="deck-1"></div>
+    <div class="mixer" id="mixer"></div>
+    <div class="deck right" id="deck-2"></div>
+  </section>
+
+  <section class="browser">
+    <div class="browser-bar">
+      <button id="btn-folder">Choose music folder</button>
+      <input id="search" type="search" placeholder="Search artist or title" spellcheck="false">
+      <span id="folder-name" class="muted"></span>
+      <span class="muted keys">Keys: ↑↓ select · ← load deck 1 · → load deck 2 · Z/X cue/play 1 · N/M cue/play 2</span>
+    </div>
+    <div class="table-wrap" id="table-wrap">
+      <table id="tracks">
+        <thead><tr><th class="num">#</th><th>Title</th><th>Artist</th><th class="num">BPM</th><th>Folder</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <label>Sound output
+        <select id="set-output"></select>
+      </label>
+      <label>Headphone cue
+        <select id="set-cue">
+          <option value="auto">Automatic (uses the FLX4's headphone socket when available)</option>
+          <option value="four">FLX4 sound card: master on 1-2, headphones on 3-4</option>
+          <option value="split">Split: master in left ear, cue in right ear</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
+      <label class="row"><input type="checkbox" id="set-reverse"> Reverse the tempo fader</label>
+      <label>Jog wheel scratch sensitivity
+        <input type="range" id="set-jog" min="200" max="800" step="10">
+      </label>
+      <fieldset>
+        <legend>Automation hook (for other apps on this PC)</legend>
+        <label class="row"><input type="checkbox" id="set-auto"> Allow other programs on this computer to control the app</label>
+        <div class="muted small">Address: <code id="auto-address"></code><br>Header: <code>X-DJ-Token</code> = <code id="auto-token"></code></div>
+      </fieldset>
+      <fieldset>
+        <legend>MIDI monitor</legend>
+        <div class="muted small">Shows what the controller sends. Useful if a button does the wrong thing.</div>
+        <pre id="midi-log"></pre>
+      </fieldset>
+      <div class="dialog-buttons"><button value="close">Done</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
