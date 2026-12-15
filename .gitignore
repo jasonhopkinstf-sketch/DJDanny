@@ -1,0 +1,8 @@
+node_modules/
+out/
+*.zip
+smoke-report.*
+.env
+.env.*
+*.pem
+*.key
