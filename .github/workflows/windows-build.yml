@@ -23,9 +23,9 @@ jobs:
       - run: npm run package:win
       - name: Zip the app
         shell: pwsh
-        run: Compress-Archive -Path "out/Daniel DJ-win32-x64/*" -DestinationPath "Daniel-DJ-windows.zip"
+        run: Compress-Archive -Path "out/DJ Danny-win32-x64/*" -DestinationPath "DJ-Danny-windows.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: Daniel-DJ-windows
-          path: Daniel-DJ-windows.zip
+          name: DJ-Danny-windows
+          path: DJ-Danny-windows.zip
           retention-days: 30

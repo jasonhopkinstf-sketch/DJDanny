@@ -1,11 +1,11 @@
-// Builds the Windows app folder: out/Daniel DJ-win32-x64/Daniel DJ.exe
+// Builds the Windows app folder: out/DJ Danny-win32-x64/DJ Danny.exe
 // Run on Windows (GitHub Actions does this for every push).
 import { packager } from '@electron/packager';
 
 const paths = await packager({
   dir: '.',
-  name: 'Daniel DJ',
-  executableName: 'Daniel DJ',
+  name: 'DJ Danny',
+  executableName: 'DJ Danny',
   platform: 'win32',
   arch: 'x64',
   out: 'out',

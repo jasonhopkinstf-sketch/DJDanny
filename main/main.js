@@ -56,7 +56,7 @@ function createWindow() {
     minWidth: 1100,
     minHeight: 700,
     backgroundColor: '#0d0f12',
-    title: 'Daniel DJ',
+    title: 'DJ Danny',
     webPreferences: {
       preload: path.join(here, 'preload.cjs'),
       contextIsolation: true,

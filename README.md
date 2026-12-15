@@ -1,4 +1,4 @@
-# Daniel DJ
+# DJ Danny
 
 A two-deck DJ app for Windows, built for the Pioneer DDJ-FLX4. First version.
 
@@ -17,10 +17,10 @@ Not in this version: sampler pads, Beat FX, key lock (pitch changes with tempo),
 
 ## Running it on Windows
 
-1. Open the latest **Windows build** run under the repo's Actions tab and download the `Daniel-DJ-windows` file. Unzip it anywhere, for example into Documents.
+1. Open the latest **Windows build** run under the repo's Actions tab and download the `DJ-Danny-windows` file. Unzip it anywhere, for example into Documents.
 2. Close Rekordbox, so it isn't holding the controller.
 3. Plug the FLX4 straight into the PC (not through a hub).
-4. Double-click `Daniel DJ.exe`. Windows may say it protected the PC because the app isn't signed: click **More info**, then **Run anyway**.
+4. Double-click `DJ Danny.exe`. Windows may say it protected the PC because the app isn't signed: click **More info**, then **Run anyway**.
 5. Click **Choose music folder** and pick the folder with your tracks.
 6. The top bar should say the FLX4 is connected. Open **Settings** to pick the sound output and the headphone cue mode, and to watch the MIDI monitor while you press buttons.
 
